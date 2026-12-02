@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "WS Proto Decoder",
+  "version": "1.5",
+  "description": "Decode WebSocket protobuf frames in a DevTools panel",
+  "devtools_page": "devtools.html",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["inject.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "js": ["relay.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
